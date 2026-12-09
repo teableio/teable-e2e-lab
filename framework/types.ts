@@ -237,6 +237,22 @@ export interface BugCaseConfigByRunner {
   "rollup-conversion-keeps-values": RollupConversionKeepsValuesCaseConfig;
   "collapsed-group-selection-aggregation": CollapsedGroupSelectionAggregationCaseConfig;
   "undo-view-delete-link-scope": UndoViewDeleteLinkScopeCaseConfig;
+  "calendar-attachment-resigned": CalendarAttachmentResignedCaseConfig;
+  "bulk-create-option-realtime": BulkCreateOptionRealtimeCaseConfig;
+  "gb2312-csv-import-text": Gb2312CsvImportTextCaseConfig;
+  "link-title-rec-prefix-typecast": LinkTitleRecPrefixTypecastCaseConfig;
+  "link-currency-title-by-id": LinkCurrencyTitleByIdCaseConfig;
+  "link-mixed-entries-rejected": LinkMixedEntriesRejectedCaseConfig;
+  "dottea-import-lookup-multiplicity": DotTeaImportLookupMultiplicityCaseConfig;
+  "dottea-import-required-empty-users": DotTeaImportRequiredEmptyUsersCaseConfig;
+  "dottea-import-disconnected-conditions": DotTeaImportDisconnectedConditionsCaseConfig;
+  "fieldless-table-trash": FieldlessTableTrashCaseConfig;
+  "authority-relative-date-scope": AuthorityRelativeDateScopeCaseConfig;
+  "schema-change-table-node": SchemaChangeTableNodeCaseConfig;
+  "many-view-table-base-copy": ManyViewTableBaseCopyCaseConfig;
+  "trashed-dashboard-folder-move": TrashedDashboardFolderMoveCaseConfig;
+  "undo-field-delete-refills-conditional-lookup": UndoFieldDeleteRefillsConditionalLookupCaseConfig;
+  "text-conversion-keeps-view-and-link-filters": TextConversionKeepsViewAndLinkFiltersCaseConfig;
 }
 
 export type BugRunnerKind = keyof BugCaseConfigByRunner;
@@ -3375,4 +3391,136 @@ export interface UndoViewDeleteLinkScopeCaseConfig {
   tableNamePrefix: string;
   includedTitle: string;
   excludedTitle: string;
+}
+
+export interface CalendarAttachmentResignedCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  due: string;
+  rangeStart: string;
+  rangeEnd: string;
+  emptyRangeStart: string;
+  emptyRangeEnd: string;
+  expiredUrl: string;
+}
+
+export interface BulkCreateOptionRealtimeCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  choices: string[];
+  newStatus: string;
+  newTag: string;
+  subscribeTimeoutMs: number;
+  settleTimeoutMs: number;
+}
+
+export interface Gb2312CsvImportTextCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  gb2312CsvBase64: string;
+  headers: string[];
+  rows: string[][];
+}
+export interface LinkTitleRecPrefixTypecastCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  recPrefixedTitle: string;
+  plainTitle: string;
+}
+
+export interface LinkCurrencyTitleByIdCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  symbol: string;
+  precision: number;
+  amounts: number[];
+}
+
+export interface LinkMixedEntriesRejectedCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  firstTitle: string;
+  secondTitle: string;
+}
+export interface DotTeaImportLookupMultiplicityCaseConfig {
+  baseId: "own-space";
+  namePrefix: string;
+  customerName: string;
+  city: string;
+  orderName: string;
+  // How long the copy may take to compute its lookup values.
+  settleTimeoutMs: number;
+}
+
+export interface DotTeaImportRequiredEmptyUsersCaseConfig {
+  baseId: "own-space";
+  namePrefix: string;
+  keptRowName: string;
+  emptiedRowName: string;
+}
+
+export interface DotTeaImportDisconnectedConditionsCaseConfig {
+  baseId: "own-space";
+  namePrefix: string;
+  // The Ref row's score; must be above `threshold` so the archive records a match.
+  score: number;
+  threshold: number;
+  tag: string;
+}
+
+export interface FieldlessTableTrashCaseConfig {
+  baseId: "own-space";
+  baseNamePrefix: string;
+  healthyTitle: string;
+  legacyTitle: string;
+  // When the fixture marks the columns deleted (ISO timestamp).
+  columnsDeletedAt: string;
+  settleTimeoutMs: number;
+}
+
+export interface AuthorityRelativeDateScopeCaseConfig {
+  namePrefix: string;
+  operator: "isAfter";
+  mode: "today";
+  timeZone: string;
+  // Deadlines sit this many whole days either side of now.
+  daysAway: number;
+  visibleNote: string;
+  updatedNote: string;
+}
+export interface SchemaChangeTableNodeCaseConfig {
+  baseId: "own-space";
+  baseNamePrefix: string;
+  folderName: string;
+  tableName: string;
+  // Re-read the sidebar, or delete the folder.
+  observation: "tree" | "folder-delete";
+}
+
+export interface ManyViewTableBaseCopyCaseConfig {
+  baseId: "own-space";
+  baseNamePrefix: string;
+  // Views the source table ends up with, default view included; above 20.
+  viewCount: number;
+}
+
+export interface TrashedDashboardFolderMoveCaseConfig {
+  baseId: "own-space";
+  baseNamePrefix: string;
+  folderName: string;
+  tableName: string;
+  dashboardName: string;
+}
+export interface UndoFieldDeleteRefillsConditionalLookupCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  sourceName: string;
+  settleAttempts: number;
+  settleIntervalMs: number;
+}
+
+export interface TextConversionKeepsViewAndLinkFiltersCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  matchName: string;
 }

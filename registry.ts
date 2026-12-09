@@ -283,6 +283,23 @@ import baseShareVarcharOrderColumnCase from "./cases/base-share/copy-a-base-with
 import fieldRollupToPlainCase from "./cases/field/a-rollup-converted-to-a-plain-field-keeps-its-values.case";
 import aggregationCollapsedSelectionCase from "./cases/aggregation/selection-totals-leave-out-a-collapsed-group.case";
 import undoViewDeleteLinkLimitCase from "./cases/undo/undoing-a-view-delete-restores-a-link-limit.case";
+import calendarFileOpensWithAFreshLinkCase from "./cases/attachment/a-calendar-file-opens-with-a-fresh-link.case";
+import batchThatAddsOptionsReachesTheOpenPageCase from "./cases/realtime/a-batch-that-adds-options-reaches-the-open-page.case";
+import gb2312SheetKeepsItsChineseTextCase from "./cases/import/a-gb2312-sheet-keeps-its-chinese-text.case";
+import linkRecPrefixedTitleCase from "./cases/link/y6345-a-link-filled-in-by-a-name-starting-with-rec.case";
+import linkCurrencyTitleByIdCase from "./cases/link/y6346-a-currency-link-written-by-id-keeps-its-format.case";
+import linkMixedListRefusedCase from "./cases/link/y6521-a-mixed-link-list-is-refused-whole.case";
+import importTeaLookupMultiplicityCase from "./cases/import/a-single-value-lookup-stays-single-after-a-tea-import.case";
+import importTeaEmptyRequiredUsersCase from "./cases/import/an-empty-required-person-list-in-a-tea-archive.case";
+import importTeaMissingFilteredTableCase from "./cases/import/a-tea-archive-missing-a-filtered-table.case";
+import tableFieldlessTrashCase from "./cases/table/trash-a-table-with-no-live-columns.case";
+import authorityRelativeDateScopeCase from "./cases/authority/a-row-inside-an-after-today-scope.case";
+import tableSchemaChangeSidebarCase from "./cases/table/a-table-mid-column-change-keeps-its-sidebar-place.case";
+import tableSchemaChangeFolderDeleteCase from "./cases/table/a-folder-delete-takes-a-table-mid-column-change.case";
+import baseShareManyViewsCopyCase from "./cases/base-share/copy-a-base-whose-table-has-more-than-20-views.case";
+import spaceMovePastTrashedDashboardCase from "./cases/space/move-a-folder-past-a-dashboard-deleted-on-its-own.case";
+import undoFormulaDeleteRefillsConditionalLookupCase from "./cases/undo/undoing-a-formula-delete-refills-a-conditional-lookup.case";
+import viewTextConversionKeepsFiltersCase from "./cases/view/a-text-conversion-keeps-view-and-link-filters.case";
 
 // Every runnable case, registered explicitly. scripts/case-catalog.mjs parses
 // this file statically (imports + the array below), so the planner and the
@@ -572,6 +589,23 @@ const cases = [
   fieldRollupToPlainCase,
   aggregationCollapsedSelectionCase,
   undoViewDeleteLinkLimitCase,
+  calendarFileOpensWithAFreshLinkCase,
+  batchThatAddsOptionsReachesTheOpenPageCase,
+  gb2312SheetKeepsItsChineseTextCase,
+  linkRecPrefixedTitleCase,
+  linkCurrencyTitleByIdCase,
+  linkMixedListRefusedCase,
+  importTeaLookupMultiplicityCase,
+  importTeaEmptyRequiredUsersCase,
+  importTeaMissingFilteredTableCase,
+  tableFieldlessTrashCase,
+  authorityRelativeDateScopeCase,
+  tableSchemaChangeSidebarCase,
+  tableSchemaChangeFolderDeleteCase,
+  baseShareManyViewsCopyCase,
+  spaceMovePastTrashedDashboardCase,
+  undoFormulaDeleteRefillsConditionalLookupCase,
+  viewTextConversionKeepsFiltersCase,
 ] satisfies BugCase[];
 
 const caseById = new Map<string, BugCase>(
