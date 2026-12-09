@@ -276,6 +276,13 @@ import attachmentCellClearedCase from "./cases/attachment/a-cleared-attachment-c
 import attachmentRecordDeletedCase from "./cases/attachment/a-deleted-attachment-row-stops-counting.case";
 import attachmentTableDeletedCase from "./cases/attachment/a-deleted-attachment-table-stops-counting.case";
 import attachmentBaseDeletedCase from "./cases/attachment/a-deleted-attachment-base-stops-counting.case";
+import lookupNarrowedManyManyCase from "./cases/lookup/y7298-a-narrowed-link-keeps-multi-value-lookups-whole.case";
+import lookupNarrowedOneManyCase from "./cases/lookup/a-narrowed-one-to-many-link-keeps-multi-value-lookups-whole.case";
+import baseShareTextOrderColumnCase from "./cases/base-share/copy-a-base-with-a-text-order-column.case";
+import baseShareVarcharOrderColumnCase from "./cases/base-share/copy-a-base-with-an-empty-varchar-order-column.case";
+import fieldRollupToPlainCase from "./cases/field/a-rollup-converted-to-a-plain-field-keeps-its-values.case";
+import aggregationCollapsedSelectionCase from "./cases/aggregation/selection-totals-leave-out-a-collapsed-group.case";
+import undoViewDeleteLinkLimitCase from "./cases/undo/undoing-a-view-delete-restores-a-link-limit.case";
 
 // Every runnable case, registered explicitly. scripts/case-catalog.mjs parses
 // this file statically (imports + the array below), so the planner and the
@@ -558,6 +565,13 @@ const cases = [
   legacyColumnNoPositionCase,
   groupOnAnUnreadableColumnCase,
   legacyColumnVisibilityMetadataCase,
+  lookupNarrowedManyManyCase,
+  lookupNarrowedOneManyCase,
+  baseShareTextOrderColumnCase,
+  baseShareVarcharOrderColumnCase,
+  fieldRollupToPlainCase,
+  aggregationCollapsedSelectionCase,
+  undoViewDeleteLinkLimitCase,
 ] satisfies BugCase[];
 
 const caseById = new Map<string, BugCase>(

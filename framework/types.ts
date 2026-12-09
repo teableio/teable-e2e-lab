@@ -232,6 +232,11 @@ export interface BugCaseConfigByRunner {
   "long-formula-recompute": LongFormulaRecomputeCaseConfig;
   "required-self-link-ring-delete": RequiredSelfLinkRingDeleteCaseConfig;
   "concurrent-base-purge": ConcurrentBasePurgeCaseConfig;
+  "multi-value-lookup-narrowing": MultiValueLookupNarrowingCaseConfig;
+  "legacy-text-order-column-duplicate": LegacyTextOrderColumnDuplicateCaseConfig;
+  "rollup-conversion-keeps-values": RollupConversionKeepsValuesCaseConfig;
+  "collapsed-group-selection-aggregation": CollapsedGroupSelectionAggregationCaseConfig;
+  "undo-view-delete-link-scope": UndoViewDeleteLinkScopeCaseConfig;
 }
 
 export type BugRunnerKind = keyof BugCaseConfigByRunner;
@@ -3317,4 +3322,57 @@ export interface ConcurrentBasePurgeCaseConfig {
   rowsPerTable: number;
   trashAttempts: number;
   trashIntervalMs: number;
+}
+
+export interface MultiValueLookupNarrowingCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  // The link starts at `from` and is narrowed to `to`.
+  from: "manyMany" | "oneMany";
+  to: "manyOne" | "oneOne";
+  sourceName: string;
+  // Options of the multiple-select column; at least two.
+  tags: string[];
+  // Appended to the name by the single-value formula on the source table.
+  formulaSuffix: string;
+}
+
+export interface LegacyTextOrderColumnDuplicateCaseConfig {
+  baseId: "own-space";
+  baseNamePrefix: string;
+  // How the link's order column is stored in the source base.
+  columnType: "text" | "varchar";
+  // The value it holds; null leaves it empty.
+  orderValue: string | null;
+  customerName: string;
+  status: string;
+}
+
+export interface RollupConversionKeepsValuesCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  name: string;
+  score: number;
+}
+
+export interface CollapsedGroupSelectionAggregationCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  // Time zone of the date column, which decides which day a value falls on.
+  timeZone: string;
+  rows: { title: string; amount: number; done?: boolean; due?: string }[];
+  scenarios: {
+    groupBy: "Done" | "Due";
+    // The group header value that is collapsed, as the grid reports it.
+    collapsedValue: boolean | string | null;
+    visibleTitles: string[];
+    sum: number;
+  }[];
+}
+
+export interface UndoViewDeleteLinkScopeCaseConfig {
+  baseId: "seed-base";
+  tableNamePrefix: string;
+  includedTitle: string;
+  excludedTitle: string;
 }
