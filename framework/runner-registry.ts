@@ -223,6 +223,11 @@ import { runShareViewUnreadyDataDbCase } from "./runners/share-view-unready-data
 import { runSharedFormCoverUrlCase } from "./runners/shared-form-cover-url.runner";
 import { runSwitchMixedBranchStorageCase } from "./runners/switch-mixed-branch-storage.runner";
 import { runUndoCursorAfterAFailedUndoCase } from "./runners/undo-cursor-after-a-failed-undo.runner";
+import { runCollapsedGroupSelectionAggregationCase } from "./runners/collapsed-group-selection-aggregation.runner";
+import { runLegacyTextOrderColumnDuplicateCase } from "./runners/legacy-text-order-column-duplicate.runner";
+import { runMultiValueLookupNarrowingCase } from "./runners/multi-value-lookup-narrowing.runner";
+import { runRollupConversionKeepsValuesCase } from "./runners/rollup-conversion-keeps-values.runner";
+import { runUndoViewDeleteLinkScopeCase } from "./runners/undo-view-delete-link-scope.runner";
 import type {
   BugCase,
   BugCaseFor,
@@ -466,6 +471,12 @@ const runners: { [K in BugRunnerKind]: RunnerFn<K> } = {
   "oauth-device-grant": runOAuthDeviceGrantCase,
   "localized-error-key": runLocalizedErrorKeyCase,
   "attachment-reference-cleanup": runAttachmentReferenceCleanupCase,
+  "multi-value-lookup-narrowing": runMultiValueLookupNarrowingCase,
+  "legacy-text-order-column-duplicate": runLegacyTextOrderColumnDuplicateCase,
+  "rollup-conversion-keeps-values": runRollupConversionKeepsValuesCase,
+  "collapsed-group-selection-aggregation":
+    runCollapsedGroupSelectionAggregationCase,
+  "undo-view-delete-link-scope": runUndoViewDeleteLinkScopeCase,
 };
 
 export const executeRegisteredRunner = (
