@@ -228,6 +228,22 @@ import { runLegacyTextOrderColumnDuplicateCase } from "./runners/legacy-text-ord
 import { runMultiValueLookupNarrowingCase } from "./runners/multi-value-lookup-narrowing.runner";
 import { runRollupConversionKeepsValuesCase } from "./runners/rollup-conversion-keeps-values.runner";
 import { runUndoViewDeleteLinkScopeCase } from "./runners/undo-view-delete-link-scope.runner";
+import { runCalendarAttachmentResignedCase } from "./runners/calendar-attachment-resigned.runner";
+import { runBulkCreateOptionRealtimeCase } from "./runners/bulk-create-option-realtime.runner";
+import { runGb2312CsvImportTextCase } from "./runners/gb2312-csv-import-text.runner";
+import { runLinkTitleRecPrefixTypecastCase } from "./runners/link-title-rec-prefix-typecast.runner";
+import { runLinkCurrencyTitleByIdCase } from "./runners/link-currency-title-by-id.runner";
+import { runLinkMixedEntriesRejectedCase } from "./runners/link-mixed-entries-rejected.runner";
+import { runDotTeaImportLookupMultiplicityCase } from "./runners/dottea-import-lookup-multiplicity.runner";
+import { runDotTeaImportRequiredEmptyUsersCase } from "./runners/dottea-import-required-empty-users.runner";
+import { runDotTeaImportDisconnectedConditionsCase } from "./runners/dottea-import-disconnected-conditions.runner";
+import { runFieldlessTableTrashCase } from "./runners/fieldless-table-trash.runner";
+import { runAuthorityRelativeDateScopeCase } from "./runners/authority-relative-date-scope.runner";
+import { runSchemaChangeTableNodeCase } from "./runners/schema-change-table-node.runner";
+import { runManyViewTableBaseCopyCase } from "./runners/many-view-table-base-copy.runner";
+import { runTrashedDashboardFolderMoveCase } from "./runners/trashed-dashboard-folder-move.runner";
+import { runUndoFieldDeleteRefillsConditionalLookupCase } from "./runners/undo-field-delete-refills-conditional-lookup.runner";
+import { runTextConversionKeepsViewAndLinkFiltersCase } from "./runners/text-conversion-keeps-view-and-link-filters.runner";
 import type {
   BugCase,
   BugCaseFor,
@@ -477,6 +493,25 @@ const runners: { [K in BugRunnerKind]: RunnerFn<K> } = {
   "collapsed-group-selection-aggregation":
     runCollapsedGroupSelectionAggregationCase,
   "undo-view-delete-link-scope": runUndoViewDeleteLinkScopeCase,
+  "calendar-attachment-resigned": runCalendarAttachmentResignedCase,
+  "bulk-create-option-realtime": runBulkCreateOptionRealtimeCase,
+  "gb2312-csv-import-text": runGb2312CsvImportTextCase,
+  "link-title-rec-prefix-typecast": runLinkTitleRecPrefixTypecastCase,
+  "link-currency-title-by-id": runLinkCurrencyTitleByIdCase,
+  "link-mixed-entries-rejected": runLinkMixedEntriesRejectedCase,
+  "dottea-import-lookup-multiplicity": runDotTeaImportLookupMultiplicityCase,
+  "dottea-import-required-empty-users": runDotTeaImportRequiredEmptyUsersCase,
+  "dottea-import-disconnected-conditions":
+    runDotTeaImportDisconnectedConditionsCase,
+  "fieldless-table-trash": runFieldlessTableTrashCase,
+  "authority-relative-date-scope": runAuthorityRelativeDateScopeCase,
+  "schema-change-table-node": runSchemaChangeTableNodeCase,
+  "many-view-table-base-copy": runManyViewTableBaseCopyCase,
+  "trashed-dashboard-folder-move": runTrashedDashboardFolderMoveCase,
+  "undo-field-delete-refills-conditional-lookup":
+    runUndoFieldDeleteRefillsConditionalLookupCase,
+  "text-conversion-keeps-view-and-link-filters":
+    runTextConversionKeepsViewAndLinkFiltersCase,
 };
 
 export const executeRegisteredRunner = (
