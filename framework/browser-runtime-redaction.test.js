@@ -11,7 +11,8 @@ test("browser diagnostics redact secret and URL boundary overlaps", () => {
     const fixtures = [
       {
         name: "relative code, state and fragment",
-        input: "GET /auth/reset?code=one-time-value&state=session-value#private 200",
+        input:
+          "GET /auth/reset?code=one-time-value&state=session-value#private 200",
         secrets: [],
         expected: "GET /auth/reset 200",
       },
@@ -35,7 +36,8 @@ test("browser diagnostics redact secret and URL boundary overlaps", () => {
       },
       {
         name: "known secret in relative query cannot leave later state or code",
-        input: "GET /auth/reset?password=p4ss/word?private&state=S&code=C#F 200",
+        input:
+          "GET /auth/reset?password=p4ss/word?private&state=S&code=C#F 200",
         secrets: ["p4ss/word?private"],
         expected: "GET <REDACTED> 200",
       },
@@ -47,19 +49,22 @@ test("browser diagnostics redact secret and URL boundary overlaps", () => {
       },
       {
         name: "absolute credentials, query and fragment without a known secret",
-        input: "https://user:abcd@example.com/path?email=alice@example.com#private",
+        input:
+          "https://user:abcd@example.com/path?email=alice@example.com#private",
         secrets: [],
         expected: "https://example.com/path",
       },
       {
         name: "known absolute credential redacts its whole overlapping URL",
-        input: "https://user:abcd@example.com/path?email=alice@example.com#private",
+        input:
+          "https://user:abcd@example.com/path?email=alice@example.com#private",
         secrets: ["abcd"],
         expected: "<REDACTED>",
       },
       {
         name: "absolute and relative URLs are normalized once each",
-        input: "https://user:pass@example.com/path?code=C /auth/reset?state=S#F",
+        input:
+          "https://user:pass@example.com/path?code=C /auth/reset?state=S#F",
         secrets: [],
         expected: "https://example.com/path /auth/reset",
       },

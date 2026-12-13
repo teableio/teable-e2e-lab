@@ -99,7 +99,9 @@ export const runUserModeSwitchCase = async (
     string,
     Awaited<ReturnType<typeof openBrowserPage>>
   >();
-  const secrets = (Array.isArray(context.cookie) ? context.cookie : [context.cookie])
+  const secrets = (
+    Array.isArray(context.cookie) ? context.cookie : [context.cookie]
+  )
     .flatMap((cookie) => cookie?.split(";") ?? [])
     .map((cookie) => cookie.slice(cookie.indexOf("=") + 1).trim())
     .filter(Boolean);
@@ -116,9 +118,18 @@ export const runUserModeSwitchCase = async (
     phase: string;
   }[] = [];
   const phases = new Map<string, string>();
-  const stage = (tableId: string | undefined, direction: string, phase: string) => {
+  const stage = (
+    tableId: string | undefined,
+    direction: string,
+    phase: string,
+  ) => {
     if (tableId) phases.set(tableId, phase);
-    bounded(stages, { time: new Date().toISOString(), tableId, direction, phase });
+    bounded(stages, {
+      time: new Date().toISOString(),
+      tableId,
+      direction,
+      phase,
+    });
   };
   type PageContext = {
     time: string;
@@ -168,9 +179,11 @@ export const runUserModeSwitchCase = async (
     ) => {
       // Ask only for correlation headers, never allHeaders(), cookies or auth.
       for (const name of ["x-request-id", "request-id", "traceparent"]) {
-        void source.headerValue(name)
+        void source
+          .headerValue(name)
           .then((value) => {
-            if (value) entry.correlation[`${sourceRole}.${name}`] = safe(value, 256);
+            if (value)
+              entry.correlation[`${sourceRole}.${name}`] = safe(value, 256);
           })
           .catch(() => undefined);
       }
@@ -203,7 +216,9 @@ export const runUserModeSwitchCase = async (
         kind: "network",
         method: request.method(),
         url: requestUrl(request.url()),
-        failure: safe(request.failure()?.errorText ?? "unknown network failure"),
+        failure: safe(
+          request.failure()?.errorText ?? "unknown network failure",
+        ),
         correlation: {},
       };
       bounded(failedRequests, entry);
@@ -571,7 +586,9 @@ export const runUserModeSwitchCase = async (
               name: normalized.name ? safe(normalized.name, 256) : undefined,
               message: safe(normalized.message),
               stack: normalized.stack ? safe(normalized.stack) : undefined,
-              response: normalized.response ? safe(normalized.response) : undefined,
+              response: normalized.response
+                ? safe(normalized.response)
+                : undefined,
             };
             directionFailures.push({
               direction,

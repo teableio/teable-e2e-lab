@@ -152,7 +152,10 @@ const collectKnownSecretSpans = (
   }
 };
 
-const renderDiagnosticSpans = (text: string, spans: BrowserDiagnosticSpan[]) => {
+const renderDiagnosticSpans = (
+  text: string,
+  spans: BrowserDiagnosticSpan[],
+) => {
   spans.sort((left, right) => left.start - right.start || left.end - right.end);
   const merged: BrowserDiagnosticSpan[] = [];
   for (const span of spans) {
@@ -217,7 +220,9 @@ export const sanitizeBrowserDiagnosticText = (
     ...secrets,
     ...Object.entries(process.env)
       .filter(([key]) =>
-        /token|secret|password|cookie|credential|private.?key|api.?key|access.?key/i.test(key),
+        /token|secret|password|cookie|credential|private.?key|api.?key|access.?key/i.test(
+          key,
+        ),
       )
       .map(([, value]) => value),
   ]);
@@ -228,8 +233,14 @@ export const sanitizeBrowserDiagnosticText = (
       /(["']?(?:authorization|(?:set-)?cookie|auth_session|[\w-]*(?:token|secret|password|api[_-]?key))["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s,;}]+)/gi,
       "$1<REDACTED>",
     )
-    .replace(/\b(authorization|(?:set-)?cookie)\s*:\s*[^\r\n]+/gi, "$1: <REDACTED>")
-    .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, "<REDACTED>");
+    .replace(
+      /\b(authorization|(?:set-)?cookie)\s*:\s*[^\r\n]+/gi,
+      "$1: <REDACTED>",
+    )
+    .replace(
+      /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,
+      "<REDACTED>",
+    );
   // URL normalization can introduce a known value absent from the original text.
   const finalSpans: BrowserDiagnosticSpan[] = [];
   collectKnownSecretSpans(safe, knownSecrets, finalSpans);
@@ -536,7 +547,9 @@ export const openBrowserPage = async (
     page,
     frontendUrl: state.frontendUrl,
     frontendOutput: () =>
-      sanitizeBrowserDiagnosticText(state.output.join(""), [cookie.value]).slice(-32_768),
+      sanitizeBrowserDiagnosticText(state.output.join(""), [
+        cookie.value,
+      ]).slice(-32_768),
     close: async () => {
       try {
         // Route handlers may still be fetching or delaying a response after the probe ends.
