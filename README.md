@@ -88,13 +88,11 @@ a secret are redacted together, even when that removes the entire URL.
 
 ### Browser dependency archives
 
-Before runtime bootstrap, the workflow selects the canonical Ubuntu archive
-in the runner's APT mirror list. A ranked Kernel.org fallback stalled package
-indexes for 30 minutes after canonical InRelease files had already loaded;
-the consumer case never started. Use one archive rather than retain the failed
-mirror for later index requests. This trades independent-DNS fallback for
-deterministic source selection. The existing Ubuntu signing keyring,
-repository suites/components and APT/TLS verification remain unchanged.
+Before runtime bootstrap, the workflow selects official Ubuntu archive/security
+hosts before the independent [Kernel.org mirror](https://mirrors.kernel.org/).
+This avoids prioritizing the mirror that stalled browser dependency downloads,
+while retaining a fallback when `ubuntu.com` resolution fails. Ubuntu signing
+keys, repository suites/components, and APT/TLS verification are unchanged.
 
 This bootstrap belongs to the Lab workflow, not to a helper introduced by a
 new EE revision: historical comparison columns must remain runnable. Browser

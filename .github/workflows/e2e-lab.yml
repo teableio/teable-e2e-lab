@@ -182,11 +182,14 @@ jobs:
           path: teable-ee
           token: ${{ steps.ee-token.outputs.token }}
 
-      - name: Select Ubuntu archive
+      - name: Select Ubuntu archive mirrors
         run: |
           set -euo pipefail
           if [ -f /etc/apt/apt-mirrors.txt ]; then
-            printf '%s\n' 'https://archive.ubuntu.com/ubuntu/' |
+            printf '%s\tpriority:%s\n' \
+              'https://archive.ubuntu.com/ubuntu/' 1 \
+              'https://security.ubuntu.com/ubuntu/' 2 \
+              'https://mirrors.edge.kernel.org/ubuntu/' 3 |
               sudo tee /etc/apt/apt-mirrors.txt >/dev/null
           fi
 
